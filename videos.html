@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Highlights & Interviews - Sports News</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #0e1e5b 0%, #3d0563 50%, #2a1a5e 100%);
+      min-height: 100vh;
+    }
+
+    /* Nav Bar Styles from First Code */
+    .navbar {
+      background: linear-gradient(90deg, rgba(0, 0, 35, 0.95), rgba(20, 20, 50, 0.95));
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #ffcc00;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      color: #f0f0f0;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link:hover, .nav-link:focus {
+      color: #ffcc00;
+      background: rgba(255, 204, 0, 0.15);
+    }
+
+    .nav-link.active {
+      color: #1b233d;
+      background: #ffcc00;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      left: 0;
+      background: rgba(13, 18, 48, 0.98);
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 204, 0, 0.2);
+      overflow: hidden;
+      z-index: 1;
+      transition: all 0.3s ease;
+      transform: translateY(10px);
+      opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .dropdown-item {
+      display: block;
+      color: #f0f0f0;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .dropdown-item:hover {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+      padding-left: 1.25rem;
+    }
+
+    .dropdown-item.active {
+      border-left: 3px solid #ffcc00;
+      background: rgba(255, 204, 0, 0.1);
+    }
+
+    .nav-utilities {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .language-toggle {
+      background: transparent;
+      border: 1px solid rgba(255, 204, 0, 0.5);
+      color: #ffcc00;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .language-toggle:hover {
+      background: rgba(255, 204, 0, 0.2);
+      border-color: #ffcc00;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffcc00;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      color: #fff;
+    }
+
+    .mobile-nav {
+      display: none;
+      background: rgba(13, 18, 48, 0.98);
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 60px);
+      padding: 1rem;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mobile-nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      color: #f0f0f0;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+      background: rgba(255, 204, 0, 0.15);
+      color: #ffcc00;
+    }
+
+    .mobile-nav-link.active {
+      color: #1b233d;
+      background: #ffcc00;
+      font-weight: 600;
+    }
+
+    .mobile-dropdown {
+      margin-top: 0.5rem;
+      border-left: 2px solid rgba(255, 204, 0, 0.3);
+      margin-left: 1rem;
+      padding-left: 0.5rem;
+      display: none;
+    }
+
+    .mobile-dropdown.open {
+      display: block;
+    }
+
+    .mobile-dropdown-toggle {
+      background: transparent;
+      border: none;
+      color: #ffcc00;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      float: right;
+    }
+
+    /* Original Styles for Other Elements */
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffcc00;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    iframe {
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    iframe:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 204, 0, 0.3);
+    }
+
+    .grid > div {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 204, 0, 0.2);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .grid > div:hover {
+      border-color: #ffcc00;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 204, 0, 0.3);
+    }
+
+    footer {
+      background: rgba(0, 0, 35, 0.9);
+      padding: 20px;
+      text-align: center;
+      color: #e6e6e6;
+      font-size: 1rem;
+      box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .mobile-nav.open {
+        display: block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0.75rem 1rem;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+      }
+
+      .language-toggle {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .logo-text {
+        font-size: 1rem;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      h3 {
+        font-size: 1.3rem;
+      }
+
+      .grid > div {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- Logo Area -->
+      <div class="logo-area">
+        <i class="fas fa-futbol fa-2x text-yellow-400"></i>
+        <span class="logo-text">MR SPORTS</span>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <ul class="nav-links">
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link">
+            <i class="fas fa-users"></i>
+            Teams & Players
+            <i class="fas fa-chevron-down text-xs ml-1"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="team-profile.html" class="dropdown-item">Football Team Profile</a>
+            <a href="player-profile.html" class="dropdown-item">Football Player Profile</a>
+            <a href="comparison.html" class="dropdown-item">Player Comparison</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link">
+            <i class="fas fa-tv"></i>
+            Media Center
+            <i class="fas fa-chevron-down text-xs ml-1"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="live.html" class="dropdown-item">Live Match Commentary</a>
+            <a href="videos.html" class="dropdown-item active">Video Highlights & Interviews</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="calendar.html" class="nav-link">
+            <i class="fas fa-calendar-alt"></i>
+            Calendar
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a href="#" class="nav-link">
+            <i class="fas fa-handshake"></i>
+            Community
+            <i class="fas fa-chevron-down text-xs ml-1"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="sponsors.html" class="dropdown-item">Sponsors & Partners</a>
+            <a href="fan-form.html" class="dropdown-item">Fan Zone</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Utilities Area -->
+      <div class="nav-utilities">
+        <select id="language" class="language-toggle" onchange="toggleLanguage()">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li class="mobile-nav-item">
+          <a href="#" class="mobile-nav-link" onclick="toggleMobileDropdown('teamsDropdown')">
+            <i class="fas fa-users"></i>
+            Teams & Players
+            <button class="mobile-dropdown-toggle">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </a>
+          <div class="mobile-dropdown" id="teamsDropdown">
+            <a href="team-profile.html" class="mobile-nav-link">Football Team Profile</a>
+            <a href="player-profile.html" class="mobile-nav-link">Football Player Profile</a>
+            <a href="comparison.html" class="mobile-nav-link">Player Comparison</a>
+          </div>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="#" class="mobile-nav-link" onclick="toggleMobileDropdown('mediaDropdown')">
+            <i class="fas fa-tv"></i>
+            Media Center
+            <button class="mobile-dropdown-toggle">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </a>
+          <div class="mobile-dropdown" id="mediaDropdown">
+            <a href="live.html" class="mobile-nav-link">Live Match Commentary</a>
+            <a href="videos.html" class="mobile-nav-link active">Video Highlights & Interviews</a>
+          </div>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="calendar.html" class="mobile-nav-link">
+            <i class="fas fa-calendar-alt"></i>
+            Calendar
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="#" class="mobile-nav-link" onclick="toggleMobileDropdown('communityDropdown')">
+            <i class="fas fa-handshake"></i>
+            Community
+            <button class="mobile-dropdown-toggle">
+              <i class="fas fa-chevron-down"></i>
+            </button>
+          </a>
+          <div class="mobile-dropdown" id="communityDropdown">
+            <a href="sponsors.html" class="mobile-nav-link">Sponsors & Partners</a>
+            <a href="fan-form.html" class="mobile-nav-link">Fan Zone</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto p-4">
+    <h2><span class="en">Video Highlights & Interviews</span><span class="ar hidden">فيديوهات ومقابلات</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <h3><span class="en">Match Analysis</span><span class="ar hidden">تحليل المباراة</span></h3>
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/abc123" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <div>
+        <h3><span class="en">Team A Interview</span><span class="ar hidden">مقابلة مع فريق أ</span></h3>
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/def456" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <div>
+        <h3><span class="en">Team B Interview</span><span class="ar hidden">مقابلة مع فريق ب</span></h3>
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/ghi789" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>2025 Sports News</p>
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      const lang = document.getElementById('language').value;
+      document.querySelectorAll('.en, .ar').forEach(el => {
+        el.classList.add('hidden');
+        if (el.classList.contains(lang)) el.classList.remove('hidden');
+      });
+    }
+
+    function toggleMobileMenu() {
+      const mobileNav = document.getElementById('mobileNav');
+      mobileNav.classList.toggle('open');
+      const menuBtn = document.querySelector('.mobile-menu-btn i');
+      if (mobileNav.classList.contains('open')) {
+        menuBtn.className = 'fas fa-times';
+      } else {
+        menuBtn.className = 'fas fa-bars';
+      }
+    }
+
+    function toggleMobileDropdown(id) {
+      event.preventDefault();
+      const dropdown = document.getElementById(id);
+      dropdown.classList.toggle('open');
+      const toggleBtn = event.currentTarget.querySelector('.mobile-dropdown-toggle i');
+      if (dropdown.classList.contains('open')) {
+        toggleBtn.className = 'fas fa-chevron-up';
+      } else {
+        toggleBtn.className = 'fas fa-chevron-down';
+      }
+    }
+
+    window.onload = () => {
+      // Initialize language
+      document.querySelectorAll('.ar').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.en').forEach(el => el.classList.remove('hidden'));
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        if (mobileNav.classList.contains('open') && 
+            !mobileNav.contains(event.target) && 
+            event.target !== mobileMenuBtn && 
+            !mobileMenuBtn.contains(event.target)) {
+          mobileNav.classList.remove('open');
+          const menuBtn = document.querySelector('.mobile-menu-btn i');
+          menuBtn.className = 'fas fa-bars';
+        }
+      });
+    };
+  </script>
+</body>
+</html> 
